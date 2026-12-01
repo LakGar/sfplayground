@@ -20,11 +20,11 @@ export default async function HomePage() {
   );
   return (
     <div className="min-h-screen bg-white">
-      <Nav transparentUntil="section[aria-labelledby='upcoming-events-heading']" />
+      <Nav transparentUntil="#homepage-content" />
       <main>
         <a
           className="sr-only focus:not-sr-only"
-          href="#upcoming-events-heading"
+          href="#homepage-content"
         >
           Skip the visual tour
         </a>

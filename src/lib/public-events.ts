@@ -1,5 +1,4 @@
 import { PREVIOUS_EVENTS, getEventPublicUrl } from "@/data/previous-events";
-import { UPCOMING_EVENTS } from "@/data/upcoming-events";
 import { getEvents, type EventRow } from "@/lib/db";
 
 export type PublicUpcomingEvent = {
@@ -100,23 +99,6 @@ function parseEventDate(value: string | null | undefined): number {
   return 0;
 }
 
-function isUpcomingByDate(event: EventRow): boolean {
-  const eventDate = parseEventDate(event.time || event.date);
-
-  if (!eventDate) {
-    return event.status === "upcoming";
-  }
-
-  const now = new Date();
-  const todayStart = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate(),
-  ).getTime();
-
-  return eventDate >= todayStart;
-}
-
 function eventDedupeKey(item: { slug?: string; title: string; date?: string }): string {
   const normalizedTitle = item.title
     .trim()
@@ -155,32 +137,45 @@ function dedupeEvents<T extends { slug?: string; title: string; date?: string }>
   });
 }
 
-export async function getPublicEventLists(): Promise<{
+export function buildPublicEventLists(events: EventRow[], now = new Date()): {
   upcoming: PublicUpcomingEvent[];
   previous: PublicPreviousEvent[];
-}> {
-  try {
-    const events = await getEvents();
-    const upcoming = events
-      .filter(isUpcomingByDate)
-      .map(toUpcomingEvent)
-      .sort((a, b) => parseEventDate(a.time) - parseEventDate(b.time));
-    const previous = dedupeEvents([
-      ...events.filter((event) => !isUpcomingByDate(event)).map(toPreviousEvent),
-      ...PREVIOUS_EVENTS.map((event) => ({
-        ...event,
-        href: getEventPublicUrl(event),
-      })),
-    ]).sort(sortPreviousEvents);
+} {
+  const dayKey = (date: Date) => new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(date);
+  const today = dayKey(now);
+  const isUpcoming = (event: EventRow) => {
+    const timestamp = parseEventDate(event.time) || parseEventDate(event.date);
+    // Only explicitly upcoming events with a confirmed, non-expired date belong here.
+    return event.status === "upcoming" && timestamp > 0 &&
+      timestamp >= Date.parse(today);
+  };
+  const upcoming = events
+    .filter(isUpcoming)
+    .map(toUpcomingEvent)
+    .sort((a, b) => parseEventDate(a.time) - parseEventDate(b.time));
+  const previous = dedupeEvents([
+    ...events.filter((event) => !isUpcoming(event)).map(toPreviousEvent),
+    ...PREVIOUS_EVENTS.map((event) => ({
+      ...event,
+      href: getEventPublicUrl(event),
+    })),
+  ]).sort(sortPreviousEvents);
 
-    return {
-      upcoming: upcoming.length ? upcoming : UPCOMING_EVENTS,
-      previous,
-    };
+  return {
+    upcoming,
+    previous,
+  };
+}
+
+export async function getPublicEventLists(): Promise<ReturnType<typeof buildPublicEventLists>> {
+  try {
+    return buildPublicEventLists(await getEvents());
   } catch (error) {
     console.error("Public events fetch error:", error);
     return {
-      upcoming: UPCOMING_EVENTS,
+      upcoming: [],
       previous: PREVIOUS_EVENTS.map((event) => ({
         ...event,
         href: getEventPublicUrl(event),

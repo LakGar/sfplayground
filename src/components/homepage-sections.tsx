@@ -11,7 +11,7 @@ import { getPublicEventLists } from "@/lib/public-events";
 
 export default async function HomepageSections() {
   const { upcoming, previous } = await getPublicEventLists();
-  return (<>
+  return (<div id="homepage-content">
       <FadeInView direction="up">
         <UpcomingEvents events={upcoming} />
       </FadeInView>
@@ -39,5 +39,5 @@ export default async function HomepageSections() {
       <FadeInView direction="up" delay={0.08}>
         <Footer />
       </FadeInView>
-  </>);
+  </div>);
 }

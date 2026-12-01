@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { UPCOMING_EVENTS } from "@/data/upcoming-events";
 import type { PublicUpcomingEvent } from "@/lib/public-events";
 
 function MapPinIcon({ className }: { className?: string }) {
@@ -112,10 +111,12 @@ function EventCard({
 }
 
 export default function UpcomingEvents({
-  events = UPCOMING_EVENTS,
+  events = [],
 }: {
   events?: PublicUpcomingEvent[];
 }) {
+  if (events.length === 0) return null;
+
   return (
     <section
       className="bg-gradient-to-b from-[#fff] to-[#f3f3f1] px-4 py-16 md:px-8 md:py-24"
