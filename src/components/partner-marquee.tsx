@@ -52,7 +52,7 @@ function PartnerTrack({
 }
 
 export default function PartnerMarquee({
-  className = "bg-[#f3f3f1]",
+  className = "bg-white",
   tone = "light",
 }: {
   className?: string;

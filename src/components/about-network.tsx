@@ -5,7 +5,7 @@ const CONTACT_EMAIL = "staff@sfplaygroundai.com";
 export default function AboutNetwork() {
   return (
     <section
-      className="bg-gradient-to-b from-[#f3f3f1] to-[#fff] via-[#fff] px-4 py-20 md:px-8 md:py-28 lg:py-32"
+      className="bg-white px-4 py-20 md:px-8 md:py-28 lg:py-32"
       aria-labelledby="about-network-heading"
     >
       <div className="mx-auto w-full max-w-5xl text-center">

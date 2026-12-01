@@ -119,7 +119,7 @@ export default function UpcomingEvents({
 
   return (
     <section
-      className="bg-gradient-to-b from-[#fff] to-[#f3f3f1] px-4 py-16 md:px-8 md:py-24"
+      className="bg-white px-4 py-16 md:px-8 md:py-24"
       aria-labelledby="upcoming-events-heading"
     >
       <div className="mx-auto w-full max-w-3xl">

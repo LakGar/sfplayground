@@ -125,7 +125,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-[#ebb8ff]/30 text-black">
+    <footer className="bg-white text-black">
       <div className="mx-auto max-w-[1400px] px-6 py-14 md:px-10 md:py-20 lg:px-14 lg:py-24">
         {/* Top row: logo + social */}
         <div className="flex items-center justify-between">
