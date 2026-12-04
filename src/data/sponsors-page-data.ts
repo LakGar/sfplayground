@@ -213,7 +213,7 @@ export const SPONSOR_PARTNER_MASONRY = {
     },
     community: {
       tag: "Community",
-      title: "50K+ people in our network",
+      title: "70K+ people in our network",
       image: "/images/network1.JPG",
       alt: "SFPLAYGROUND community",
     },

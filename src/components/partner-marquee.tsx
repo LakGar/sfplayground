@@ -5,6 +5,7 @@ function PartnerLogo({
   name,
   logo,
   wide,
+  logoTreatment,
   tone = "light",
 }: (typeof PARTNER_BRANDS)[number] & { tone?: "light" | "dark" }) {
   return (
@@ -16,17 +17,17 @@ function PartnerLogo({
           wide ? "w-[13rem] md:w-[17rem]" : "w-[7.5rem] md:w-[8.5rem]"
         }`}
       >
-        <Image
+        {logo ? <Image
           src={logo}
           alt={name}
           fill
-          className="object-contain object-center"
+          className={`object-contain object-center ${tone === "light" && logoTreatment === "invert" ? "invert mix-blend-multiply" : ""} ${tone === "light" && logoTreatment === "ink" ? "brightness-0" : ""}`}
           sizes={
             wide
               ? "(max-width: 768px) 208px, 272px"
               : "(max-width: 768px) 120px, 136px"
           }
-        />
+        /> : <span className="flex h-full items-center justify-center whitespace-nowrap text-center text-lg font-semibold tracking-tight md:text-xl">{name}</span>}
       </div>
     </div>
   );

@@ -84,7 +84,7 @@ export default function CTAWithVerticalMarquee() {
               Join the Network
             </h2>
             <p className="text-lg leading-relaxed text-black/60 md:text-xl animate-fade-in-up [animation-delay:400ms]">
-              Join 50K+ people in our network — founders, investors, and
+              Join 70K+ people in our network — founders, investors, and
               customers across Silicon Valley and San Francisco.
             </p>
             <div className="flex flex-wrap gap-4 animate-fade-in-up [animation-delay:600ms]">

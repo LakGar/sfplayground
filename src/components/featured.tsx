@@ -15,7 +15,7 @@ const STATS = [
     label: "Capital raised by startups in our network.",
   },
   {
-    value: "50K+",
+    value: "70K+",
     label: "People in our network.",
   },
   {

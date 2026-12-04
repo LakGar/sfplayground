@@ -1,11 +1,20 @@
 export type PartnerBrand = {
   name: string;
-  logo: string;
+  logo?: string;
+  logoTreatment?: "invert" | "ink";
   wide?: boolean;
 };
 
 /** Logo strip — partners & friends horizontal marquee */
 export const PARTNER_BRANDS: PartnerBrand[] = [
+  // Hosts and sponsors explicitly credited at https://luma.com/fsi7q6dx
+  { name: "Aexodus Capital", logo: "/images/partners/aexodus.png", wide: true, logoTreatment: "invert" },
+  { name: "Universal AI Services", wide: true },
+  { name: "Silicon Valley Bank", logo: "/images/partners/silicon-valley-bank.png", wide: true },
+  { name: "Morrison Foerster", logo: "/images/partners/morrison-foerster.png", wide: true, logoTreatment: "ink" },
+  { name: "Finix", logo: "/images/partners/finix.png", logoTreatment: "invert" },
+  // Co-host credited at https://luma.com/angellaunchjune24hardware
+  { name: "Angel Launch" },
   { name: "Actern", logo: "/images/partners/actern.png" },
   { name: "AngelList", logo: "/images/partners/anglelist.png" },
   { name: "Berkeley", logo: "/images/partners/berkeley.png" },

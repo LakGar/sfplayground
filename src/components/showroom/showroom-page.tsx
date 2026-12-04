@@ -11,7 +11,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const CONTACT_EMAIL = "ben@sfplaygroundai.com";
 
 const STATS = [
-  { value: "50,000+", label: "SFPlayground network" },
+  { value: "70,000+", label: "SFPlayground network" },
   { value: "14,805", label: "square feet" },
   { value: "2", label: "floors" },
   { value: "1", label: "day" },
